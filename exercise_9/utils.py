@@ -1,7 +1,7 @@
 import keras
 from datetime import datetime
 import numpy as np
-def train_model(model, X_train, y_train, model_name, epochs=50, early_stopping=True, patience=50, verbose = 1):
+def train_model(model, X_train, y_train, model_name, epochs=50, early_stopping=True, patience=50, verbose = 1, batch_size=32):
     
     log_dir = f"logs/{model_name}"
     tensorboard_callback = keras.callbacks.TensorBoard(log_dir=log_dir, histogram_freq=1)
@@ -21,7 +21,7 @@ def train_model(model, X_train, y_train, model_name, epochs=50, early_stopping=T
         X_train, y_train,
         validation_split=0.2,
         epochs=epochs,
-        batch_size=32,
+        batch_size=batch_size,
         callbacks=callbacks,
         verbose=verbose
     )
